@@ -92,7 +92,7 @@ public class Quiz {
                 q2.possibleAnswers[3] = new Answer("Ignore them and let your skills do the talking", kevin);
                 q2.possibleAnswers[1] = new Answer("Tattle to the ref and hold the grudge forever", chris);
 
-                Question q3 = new Question("You're in a group projecta nd someone is slacking. What do you do?");
+                Question q3 = new Question("You're in a group project, and someone is slacking. What do you do?");
                 q3.possibleAnswers[0] = new Answer("Patiently remind them to stay on top of their work", tim);
                 q3.possibleAnswers[2] = new Answer(
                                 "Organize a group meeting and discuss the importance of accountability", chris);
@@ -161,10 +161,12 @@ public class Quiz {
 
                 System.out.println(cList[index].description);
                 categoryCount.put(cList[index].label, categoryCount.getOrDefault(cList[index].label, 0) + 1);
-                System.out.println(categoryCount);
+                for (String key : categoryCount.keySet()) {
+                      System.out.println(key + ", " + categoryCount.get(key));
+                }
 
                 // Ask whether to play again
-                System.out.println("Enter '1' to play again.");
+                System.out.println("Enter '1' to play again, or any other key to quit.");
                 String again = sc.next();
                 if (!again.equals("1")) {
                         System.out.println("Thanks for playing!");
